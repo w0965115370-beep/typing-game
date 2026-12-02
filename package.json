@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "poems": "node scripts/build-poems.mjs"
+    "poems": "node scripts/build-poems.ts"
   },
   "dependencies": {
     "pinyin-pro": "^3.29.5",

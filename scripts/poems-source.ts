@@ -27,7 +27,7 @@ export const SOURCES: Source[] = [
     explain: "太陽靠著山慢慢落下，黃河向大海流去。想要看得更遠，就要再爬上一層樓。" },
   { id: "xiangsi", title: "相思", author: "王維", dynasty: "唐", kind: C, category: "思念與友情",
     lines: ["紅豆生南國，", "春來發幾枝。", "願君多采擷，", "此物最相思。"],
-    zy: { "幾": "ㄐㄧˇ", "擷": "ㄒㄧㄝˊ" },
+    zy: { "幾": "ㄐㄧˇ", "擷": "ㄐㄧㄝˊ" },
     explain: "紅豆長在南方，春天來了又長出好幾枝。希望你多摘一些，因為它最能代表想念。" },
   { id: "luzhai", title: "鹿柴", author: "王維", dynasty: "唐", kind: C, category: "山水風景",
     lines: ["空山不見人，", "但聞人語響。", "返景入深林，", "復照青苔上。"],

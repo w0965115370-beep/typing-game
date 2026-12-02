@@ -4,12 +4,15 @@ import { memo } from "react";
 import { splitZhuyin } from "../lib/zhuyin.ts";
 import type { Char } from "../lib/learning.ts";
 
+// 霞鶩文楷的這些字和教育部標準字形不同（例：青的下半部），改用標楷體顯示。
+const STD_GLYPH = new Set(["青"]);
+
 export const ZhuyinChar = memo(function ZhuyinChar({ c, zy, state }: Char & { state?: string }) {
   if (!zy) return <span className={`zc punct ${state ?? ""}`}><span className="hz">{c}</span></span>;
   const { neutral, symbols, tone } = splitZhuyin(zy);
   return (
     <span className={`zc ${state ?? ""}`} aria-label={`${c}（${zy}）`}>
-      <span className="hz" aria-hidden>{c}</span>
+      <span className={STD_GLYPH.has(c) ? "hz std" : "hz"} aria-hidden>{c}</span>
       <span className="zy" aria-hidden data-n={symbols.length}>
         {neutral && <span className="neu">˙</span>}
         {symbols.map((s, i) => <span key={i} className="sym">{s}</span>)}

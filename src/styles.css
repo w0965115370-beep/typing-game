@@ -117,6 +117,7 @@ button.danger { background-color: var(--bad-bg); color: var(--bad); }
 .zline { display: inline-flex; flex-wrap: nowrap; align-items: center; }
 .zc { display: inline-flex; align-items: center; padding: .06em .06em; margin: 0 .02em; border-radius: var(--hand-s); border: 2px solid transparent; }
 .zc .hz { font-family: var(--kai); line-height: 1.25; }
+.zc .hz.std { font-family: "BiauKai", "DFKai-SB", "標楷體", serif; }
 .zc .zy { position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
   font-family: var(--kai); font-size: .4em; line-height: 1.02; width: 1.1em; margin-left: .08em; min-height: 3.1em; }
 .zc .zy .neu { line-height: .7; }
