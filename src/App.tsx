@@ -128,8 +128,7 @@ function Guide() {
     if (st === 6) { point = "next-level"; dim = true; }
   } else if (st === 0) {
     say = "嗨！我是阿禾，一起來打字闖關吧！玩過的人可以直接選關卡。";
-    act = <>{nextBtn("好！", () => setTutorial(1))}<button className="big-btn" onClick={() => setTutorial(7)}>我玩過了</button></>;
-    point = "next";
+    act = nextBtn("好！", () => setTutorial(1)); point = "next";
   } else if (st === 1) {
     say = "先看看螢幕右下角，要顯示「中」喔！"; act = nextBtn("看好了", () => setTutorial(2)); point = "next";
   } else if (st >= 2 && st <= 4) {
@@ -138,7 +137,9 @@ function Guide() {
     act = nextBtn("開始", () => startPractice(item, `練習：打出「${item.text}」`)); point = "next"; dim = true;
   } else if (st === 5) {
     say = "點第 1 關，開始挑戰！"; point = "level-0"; dim = true;
-  } else if (next < 0) {
+  }
+  // 教學中隨時可跳過：學校電腦重開機會清掉存檔，玩過的學生不用每次重做教學
+  if (!task && !result && st <= 5) act = <>{act}<button className="big-btn" onClick={() => setTutorial(7)}>我玩過了</button></>; else if (next < 0) {
     say = "全部過關了，好厲害！可以再玩一次，挑戰更高分。";
   } else {
     say = "點發亮的關卡，繼續挑戰！"; point = screen ? null : `level-${next}`;
