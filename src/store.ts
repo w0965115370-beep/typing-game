@@ -43,8 +43,8 @@ export function saveSoon(delay = 300) {
 let toastId = 0;
 export const toast = (text: string) => set({ toast: { text, id: ++toastId } });
 
-/** 第 i 關是否已開放：第 1 關一開始就能玩，之後要過了前一關。 */
-export const unlocked = (best: L.Best, i: number) => i === 0 || !!best[L.LEVELS[i - 1].id];
+/** 全部關卡都開放：學校電腦有還原卡，重開機存檔就沒了，學生要能直接選上次打到的那一關。 */
+export const unlocked = (_best: L.Best, _i: number) => true;
 export const totalScore = (best: L.Best) => Object.values(best).reduce((n, b) => n + b.score, 0);
 export const totalStars = (best: L.Best) => Object.values(best).reduce((n, b) => n + b.stars, 0);
 /** 下一個要挑戰的關卡：第一個還沒過的關卡 */

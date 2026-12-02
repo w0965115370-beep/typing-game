@@ -127,7 +127,9 @@ function Guide() {
     say = st === 6 ? "過關了！按「下一關」繼續挑戰！" : "過關了！";
     if (st === 6) { point = "next-level"; dim = true; }
   } else if (st === 0) {
-    say = "嗨！我是阿禾，一起來打字闖關吧！"; act = nextBtn("好！", () => setTutorial(1)); point = "next";
+    say = "嗨！我是阿禾，一起來打字闖關吧！玩過的人可以直接選關卡。";
+    act = <>{nextBtn("好！", () => setTutorial(1))}<button className="big-btn" onClick={() => setTutorial(7)}>我玩過了</button></>;
+    point = "next";
   } else if (st === 1) {
     say = "先看看螢幕右下角，要顯示「中」喔！"; act = nextBtn("看好了", () => setTutorial(2)); point = "next";
   } else if (st >= 2 && st <= 4) {
